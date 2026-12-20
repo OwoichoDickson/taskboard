@@ -1,0 +1,2 @@
+*/5 * * * * /home/ubuntu/taskboard/scripts/health.sh >> /home/ubuntu/logs/health.log 2>&1
+0 2 * * * /home/ubuntu/taskboard/scripts/backup.sh >> /home/ubuntu/logs/backup.log 2>&1
