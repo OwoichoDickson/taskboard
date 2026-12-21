@@ -1,0 +1,7 @@
+.git
+.venv
+.env
+__pycache__
+deploy
+scripts
+README.md
