@@ -44,3 +44,21 @@ curl localhost:8080/health
 
 - Removed all containers with `docker compose down`; the data survived in the volume
 - Changed the database host name: the API could not resolve it, so Nginx never started
+
+## Project 3: CI pipeline
+
+![CI](https://github.com/OwoichoDickson/taskboard/actions/workflows/ci.yml/badge.svg)
+
+GitHub Actions runs on every pull request and every merge to `main`:
+
+1. **test:** ruff lint, then pytest against a real Postgres service container
+2. **build:** builds the Docker image, only if the tests pass
+3. **publish:** on merges to `main` only, pushes the image to GitHub Container Registry, tagged with the commit SHA
+
+- No stored passwords: the registry login uses GitHub's temporary `GITHUB_TOKEN`
+- `main` is protected: a pull request with a failing check cannot be merged
+
+### Tested
+
+- Broke the health endpoint on purpose: the test failed and the merge was blocked
+- First run failed because the Dockerfile was not committed. CI builds only from what is in Git, which caught a mistake my local build missed.
