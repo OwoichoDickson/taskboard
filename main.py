@@ -26,7 +26,7 @@ class Task(BaseModel):
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    return {"status": "broken"}
 
 
 @app.get("/tasks")
